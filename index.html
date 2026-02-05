@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Checksum Error Detection - A GUI-based demonstration of sender and receiver side error detection using 1's complement checksum method">
+    <title>Checksum Error Detection - Computer Networks Project</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Header Section -->
+    <header class="header">
+        <div class="container">
+            <h1>Checksum Error Detection System</h1>
+            <p class="subtitle">Sender & Receiver Side Implementation using 1's Complement Method</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+
+            <!-- Information Panel -->
+            <section class="info-panel">
+                <h2>📚 About Checksum Error Detection</h2>
+                <p>
+                    Checksum is an error detection technique used in computer networks to detect errors in transmitted
+                    data.
+                    The sender calculates a checksum value using the 1's complement method and sends it along with the
+                    data.
+                    The receiver recalculates the checksum and verifies if any errors occurred during transmission.
+                </p>
+            </section>
+
+            <!-- Sender Side Section -->
+            <section class="card sender-section">
+                <div class="card-header sender-header">
+                    <h2>📤 Sender Side</h2>
+                    <span class="badge">Step 1: Generate Checksum</span>
+                </div>
+                <div class="card-body">
+                    <div class="input-group">
+                        <label for="binaryInput">Enter Binary Data (8-bit segments separated by spaces):</label>
+                        <input type="text" id="binaryInput" placeholder="e.g., 10101010 11001100 01010101"
+                            class="input-field">
+                        <small class="hint">💡 Enter binary numbers in 8-bit format, separated by spaces</small>
+                    </div>
+
+                    <div class="button-group">
+                        <button id="generateBtn" class="btn btn-primary">
+                            <span class="btn-icon">⚡</span>
+                            Generate Checksum
+                        </button>
+                        <button id="showProcessBtn" class="btn btn-secondary" disabled>
+                            <span class="btn-icon">🔍</span>
+                            Show Addition Process
+                        </button>
+                    </div>
+
+                    <div id="senderOutput" class="output-box hidden">
+                        <h3>Sender Side Results:</h3>
+                        <div class="result-item">
+                            <span class="label">Original Data:</span>
+                            <span id="originalData" class="value"></span>
+                        </div>
+                        <div class="result-item">
+                            <span class="label">Sum (Binary):</span>
+                            <span id="sumBinary" class="value"></span>
+                        </div>
+                        <div class="result-item highlight">
+                            <span class="label">Checksum (1's Complement):</span>
+                            <span id="checksumValue" class="value checksum"></span>
+                        </div>
+                        <div class="result-item">
+                            <span class="label">Data to Transmit:</span>
+                            <span id="transmitData" class="value"></span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Process Visualization Section -->
+            <section id="processSection" class="card process-section hidden">
+                <div class="card-header process-header">
+                    <h2>🔍 Binary Addition Process</h2>
+                    <span class="badge">Visualization</span>
+                </div>
+                <div class="card-body">
+                    <div id="processContainer" class="process-container">
+                        <!-- Step-by-step addition will be inserted here -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Error Introduction Section -->
+            <section class="card error-section">
+                <div class="card-header error-header">
+                    <h2>⚠️ Simulate Transmission Error</h2>
+                    <span class="badge">Step 2: Introduce Error (Optional)</span>
+                </div>
+                <div id="bitGridContainer" class="bit-grid-container">
+                    <p class="description">Select a bit to flip in the segments below:</p>
+                    <div id="segmentsGrid" class="segments-grid">
+                        <!-- Bit grid will be generated here -->
+                    </div>
+                </div>
+
+                <div class="button-group" style="margin-top: var(--spacing-md);">
+                    <button id="errorBtn" class="btn btn-warning" disabled>
+                        <span class="btn-icon">🔀</span>
+                        Random Error
+                    </button>
+                    <button id="clearErrorBtn" class="btn btn-secondary" disabled>
+                        <span class="btn-icon">🔄</span>
+                        Clear Errors
+                    </button>
+                </div>
+
+                <div id="errorOutput" class="output-box hidden">
+                    <h3>Error Simulation:</h3>
+                    <div class="result-item">
+                        <span class="label">Original Data:</span>
+                        <span id="beforeError" class="value"></span>
+                    </div>
+                    <div class="result-item error-highlight">
+                        <span class="label">Corrupted Data:</span>
+                        <span id="afterError" class="value"></span>
+                    </div>
+                    <div class="result-item">
+                        <span class="label">Bit Flipped at Position:</span>
+                        <span id="errorPosition" class="value"></span>
+                    </div>
+                </div>
+        </div>
+        </section>
+
+        <!-- Receiver Side Section -->
+        <section class="card receiver-section">
+            <div class="card-header receiver-header">
+                <h2>📥 Receiver Side</h2>
+                <span class="badge">Step 3: Verify Data</span>
+            </div>
+            <div class="card-body">
+                <p class="description">
+                    The receiver will recalculate the checksum using received data and verify if any errors occurred.
+                </p>
+
+                <button id="verifyBtn" class="btn btn-success" disabled>
+                    <span class="btn-icon">✓</span>
+                    Verify Data at Receiver
+                </button>
+
+                <div id="receiverOutput" class="output-box hidden">
+                    <h3>Receiver Side Results:</h3>
+                    <div class="result-item">
+                        <span class="label">Received Data:</span>
+                        <span id="receivedData" class="value"></span>
+                    </div>
+                    <div class="result-item">
+                        <span class="label">Received Checksum:</span>
+                        <span id="receivedChecksum" class="value"></span>
+                    </div>
+                    <div class="result-item">
+                        <span class="label">Sum at Receiver:</span>
+                        <span id="receiverSum" class="value"></span>
+                    </div>
+                    <div class="result-item">
+                        <span class="label">1's Complement of Sum:</span>
+                        <span id="receiverComplement" class="value"></span>
+                    </div>
+
+                    <div class="button-group" style="margin: var(--spacing-md) 0;">
+                        <button id="showReceiverProcessBtn" class="btn btn-secondary">
+                            <span class="btn-icon">🔍</span>
+                            Show Verification Process
+                        </button>
+                    </div>
+
+                    <div id="receiverProcessSection" class="process-container hidden"
+                        style="margin-top: var(--spacing-lg); padding-top: var(--spacing-md); border-top: 2px dashed var(--border-color);">
+                        <!-- Receiver calculation steps will be inserted here -->
+                    </div>
+                    <div id="verificationResult" class="verification-result">
+                        <!-- Result will be inserted here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Algorithm Explanation Section -->
+        <section class="card algorithm-section">
+            <div class="card-header algorithm-header">
+                <h2>🔬 Algorithm Explanation</h2>
+            </div>
+            <div class="card-body">
+                <div class="algorithm-content">
+                    <div class="algo-block">
+                        <h3>Sender Side Algorithm:</h3>
+                        <ol>
+                            <li>Divide the data into k segments of n bits each</li>
+                            <li>Add all k segments using binary addition</li>
+                            <li>If there is any carry, add it to the sum</li>
+                            <li>Take the 1's complement of the final sum to get the checksum</li>
+                            <li>Append the checksum to the original data and transmit</li>
+                        </ol>
+                    </div>
+
+                    <div class="algo-block">
+                        <h3>Receiver Side Algorithm:</h3>
+                        <ol>
+                            <li>Receive the data along with the checksum</li>
+                            <li>Divide the received data into k segments (excluding checksum)</li>
+                            <li>Add all k segments plus the received checksum</li>
+                            <li>If there is any carry, add it to the sum</li>
+                            <li>Take the 1's complement of the result</li>
+                            <li>If the result is all 0s → No Error Detected</li>
+                            <li>If the result is not all 0s → Error Detected</li>
+                        </ol>
+                    </div>
+
+                    <div class="complexity-block">
+                        <h3>Complexity Analysis:</h3>
+                        <div class="complexity-grid">
+                            <div class="complexity-item">
+                                <strong>Time Complexity:</strong>
+                                <p>O(n × k) where n = bits per segment, k = number of segments</p>
+                                <small>We iterate through each segment and perform binary addition</small>
+                            </div>
+                            <div class="complexity-item">
+                                <strong>Space Complexity:</strong>
+                                <p>O(n) where n = bits per segment</p>
+                                <small>We store the sum and checksum values</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reset Button -->
+        <div class="reset-container">
+            <button id="resetBtn" class="btn btn-secondary">
+                <span class="btn-icon">🔄</span>
+                Reset All
+            </button>
+        </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>Computer Networks Project - Checksum Error Detection</p>
+            <p class="footer-note">Created for Educational Purposes | SEM-5 CN Project</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
